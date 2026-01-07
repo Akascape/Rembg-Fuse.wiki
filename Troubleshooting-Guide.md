@@ -2,13 +2,13 @@
 
 Welcome to the Rembg-Fuse troubleshooting wiki. This guide helps you resolve common installation and setup errors.
 
-## Installation Instructions
+## ➤ Installation Instructions
 
 Before troubleshooting, ensure you've followed the standard installation process:
 - [Installation Guide](https://github.com/Akascape/Rembg-Fuse?tab=readme-ov-file#%EF%B8%8F-how-to-install) in the main repository
 - [Video Tutorial](https://youtu.be/Lv8DGq7qbx4) for visual walkthrough
 
-## Python Installation
+## ➤ Python Installation
 
 ### Requirements
 - **Download Source**: Only use the official [Python downloads page](https://www.python.org/downloads/)
@@ -20,7 +20,7 @@ If you have an incompatible Python version:
 2. Download a stable version like [Python 3.12](https://www.python.org/downloads/release/python-31212/)
 3. Reinstall and verify compatibility
 
-## Automatic Setup Issues
+## ➤ Automatic Setup Issues
 
 ### Setup UI Not Appearing
 Try these alternatives:
@@ -69,7 +69,7 @@ rembg.new_session("model_name")  # Replace with actual model name
 
 3. **Important**: Add the model name to the [models.txt](https://github.com/Akascape/Rembg-Fuse/blob/main/Rembg/models.txt) file
 
-## Processing Errors
+## ➤ Processing Errors
 
 ### Python Executable Not Found (Windows)
 
@@ -96,7 +96,7 @@ where python
 
 **Solution**: Scale down the image to a supported resolution or try different aspect ratios.
 
-## GPU Support Not working
+## ➤ GPU Support Not working
 
 ### Check the official GPU documentation for rembg: 
 CUDA: https://github.com/danielgatis/rembg?tab=readme-ov-file#gpu-support-nvidiacuda
@@ -104,7 +104,7 @@ ROCm: https://github.com/danielgatis/rembg?tab=readme-ov-file#gpu-support-amdroc
 
 You may have to separately install onnxruntime on your machine using pip.
 
-## Uninstalling Rembg
+## ➤ Uninstalling Rembg
 
 ### Remove Downloaded Models
 1. Open `rembg_manager.py`
@@ -119,7 +119,7 @@ Use the uninstall button in `rembg_manager.py`, or run this command:
 pip uninstall rembg
 ```
 
-## Additional Support
+## ➤ Additional Support
 
 If issues persist after following this guide:
 - Check the [GitHub Issues](https://github.com/Akascape/Rembg-Fuse/issues) page
