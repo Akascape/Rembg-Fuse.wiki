@@ -53,6 +53,7 @@ python3 -m pip install rembg
 **Optional GPU Support:**
 - CUDA: `pip install rembg[gpu]`
 - AMD/ROCm: `pip install rembg[rocm]`
+If these packages doesn't work, switch to the standard rembg installation.
 
 #### Download AI Models
 1. Open your terminal/command prompt and type:
@@ -94,6 +95,14 @@ where python
 **Possible Cause**: DaVinci Resolve has limitations with certain image dimensions, particularly 4K vertical formats or higher resolutions.
 
 **Solution**: Scale down the image to a supported resolution or try different aspect ratios.
+
+## GPU Support Not working
+
+### Check the official GPU documentation for rembg: 
+CUDA: https://github.com/danielgatis/rembg?tab=readme-ov-file#gpu-support-nvidiacuda
+ROCm: https://github.com/danielgatis/rembg?tab=readme-ov-file#gpu-support-amdrocm
+
+You may have to separately install onnxruntime on your machine using pip.
 
 ## Uninstalling Rembg
 
