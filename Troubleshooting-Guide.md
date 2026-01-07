@@ -99,7 +99,9 @@ where python
 ## ➤ GPU Support Not working
 
 ### Check the official GPU documentation for rembg: 
+
 CUDA: https://github.com/danielgatis/rembg?tab=readme-ov-file#gpu-support-nvidiacuda
+
 ROCm: https://github.com/danielgatis/rembg?tab=readme-ov-file#gpu-support-amdrocm
 
 You may have to separately install onnxruntime on your machine using pip.
