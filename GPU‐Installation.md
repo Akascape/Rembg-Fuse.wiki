@@ -25,7 +25,7 @@ python -c "import rembg; rembg.new_session('u2netp'); print('✅ GPU Acceleratio
    - Extract the zip file
    - Copy files to your Python directory:
      ```
-     C:\Users\acer\AppData\Local\Programs\Python\Python312\
+     C:\Users\user\AppData\Local\Programs\Python\Python312\
      ```
    - Copy `cudnn64_9.dll` to `Lib\site-packages\onnxruntime\capi\`
 
