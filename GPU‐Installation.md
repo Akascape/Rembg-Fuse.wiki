@@ -1,57 +1,161 @@
-# CUDA/cuDNN Setup Guide for Rembg GPU Acceleration
+# GPU Acceleration Setup Guide
 
-## What You Need to Do
+This guide explains how to enable GPU acceleration using ONNX Runtime.
 
-Install cuDNN through pip (easiest):
+ONNX Runtime supports multiple execution providers for hardware acceleration.
 
-```bash
-pip install cuda-runtime cudnn
+---
+
+## Supported GPU Providers
+
+- **TensorrtExecutionProvider**  
+  NVIDIA TensorRT (Fastest for RTX GPUs)
+
+- **CUDAExecutionProvider**  
+  NVIDIA CUDA (Standard GPU acceleration)
+
+- **ROCMExecutionProvider**  
+  AMD ROCm (Linux only)
+
+If no GPU provider is available, ONNX Runtime automatically falls back to:
+
+CPUExecutionProvider
+
+---
+
+# Installation Guide
+
+## 1️⃣ Install ONNX Runtime (GPU Version)
+
+```
+pip install onnxruntime-gpu
+```
+---
+
+# NVIDIA GPU Setup (Windows / Linux)
+
+## Step 1 — Install CUDA Toolkit
+
+Download CUDA from: https://developer.nvidia.com/cuda-downloads
+
+Install a CUDA version compatible with your ONNX Runtime build.
+
+After installation, verify:
+
+nvcc --version
+
+---
+
+## Step 2 — Install cuDNN (Required for CUDAExecutionProvider)
+
+Download cuDNN from: https://developer.nvidia.com/cudnn
+
+Choose:
+- cuDNN 9
+- Version matching your CUDA major version (e.g., CUDA 12.x)
+- Correct OS (Windows x64 or Linux)
+
+### Install cuDNN
+
+Extract the archive and copy files into your CUDA directory:
+
+bin/      →  CUDA/bin/
+include/  →  CUDA/include/
+lib/      →  CUDA/lib/
+
+Ensure the CUDA `bin` folder is added to your system PATH.
+
+Restart your terminal after installation.
+
+---
+
+## Step 3 — (Optional) Install TensorRT for Maximum Performance
+
+TensorRT provides faster inference on supported RTX GPUs.
+
+Download from: https://developer.nvidia.com/tensorrt
+
+Requirements:
+- NVIDIA GPU (RTX recommended)
+- CUDA installed
+- cuDNN installed
+
+After installation, add TensorRT `lib` directory to your system PATH.
+
+If TensorRT is not installed, the provider will fail with:
+
+nvinfer_10.dll is missing
+
+---
+
+# AMD GPU Setup (Linux Only)
+
+Install ROCm from: https://rocmdocs.amd.com/
+
+Then install ONNX Runtime built with ROCm support.
+
+ROCm is not supported on Windows.
+
+---
+
+# Verify GPU Acceleration
+
+Run:
+```
+import onnxruntime as ort
+print(ort.get_available_providers())
 ```
 
-Then verify:
-```bash
-python -c "import rembg; rembg.new_session('u2netp'); print('✅ GPU Acceleration Ready!')"
+Expected output example:
+
+['CUDAExecutionProvider', 'CPUExecutionProvider']
+
+Or if TensorRT is available:
+
+['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+
+---
+
+# Common Errors
+
+### Error: cudnn64_9.dll is missing
+
+Cause:
+- cuDNN not installed
+- Incorrect cuDNN version
+- CUDA bin not added to PATH
+
+---
+
+### Error: nvinfer_10.dll is missing
+
+Cause:
+- TensorRT not installed
+- TensorRT lib directory not added to PATH
+
+---
+
+### GPU Not Being Used
+
+If GPU providers fail to initialize, ONNX Runtime automatically falls back to CPU.
+
+You can explicitly control providers:
 ```
+import rembg
 
-### Option 2: Manual cuDNN Installation
+session = rembg.new_session(
+    "u2netp",
+    providers=[
+        "TensorrtExecutionProvider",
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+    ]
+)
+```
+---
 
-1. **Download cuDNN**:
-   - Go to: https://developer.nvidia.com/cudnn
-   - Sign in (create account if needed)
-   - Download: cuDNN 9.x for Windows (should match your CUDA version)
-   - Recommended: cuDNN 9.6.0 or latest 9.x
+# Notes
 
-2. **Extract and Install**:
-   - Extract the zip file
-   - Copy files to your Python directory:
-     ```
-     C:\Users\user\AppData\Local\Programs\Python\Python312\
-     ```
-   - Copy `cudnn64_9.dll` to `Lib\site-packages\onnxruntime\capi\`
-
-3. **Verify Installation**:
-   ```bash
-   python -c "import onnxruntime as ort; print(ort.get_available_providers())"
-   ```
-   Should show: `['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']`
-
-### Option 3: Using NVIDIA CUDA Toolkit
-1. Download NVIDIA CUDA Toolkit 12.x
-2. Download matching cuDNN
-3. Follow installation steps in their documentation
-
-## After Installation
-
-1. **Restart DaVinci Resolve** completely
-2. **Process a frame** with the Rembg fuse
-3. **Check console output** - should show:
-   ```
-   [INFO] Available ONNX providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
-   [INFO] GPU detected: NVIDIA CUDA will be used
-   ```
-
-## Need Help?
-
-If you see:
-- `cudnn64_9.dll not found` → cuDNN not installed
-- `CUDA not available` → CUDA Toolkit missing
+- All GPU providers require correct driver, runtime libraries, and version compatibility.
+- Version mismatches between CUDA, cuDNN, and TensorRT are the most common cause of failure.
+- CPU execution works on all systems without additional dependencies.
