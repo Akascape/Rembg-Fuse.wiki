@@ -98,7 +98,8 @@ where python
 
 ## ➤ GPU Support Not working
 
-You have to install some dependencies to use the GPU-Acceleration: https://github.com/Akascape/Rembg-Fuse/wiki/GPU%E2%80%90Installation
+You have to install some dependencies to use the GPU-Acceleration: [wiki/GPU-Installation](https://github.com/Akascape/Rembg-Fuse/wiki/GPU%E2%80%90Installation)
+
 ### Check the official GPU documentation for rembg: 
 
 CUDA: https://github.com/danielgatis/rembg?tab=readme-ov-file#gpu-support-nvidiacuda
