@@ -101,7 +101,7 @@ ROCm is not supported on Windows.
 # Verify GPU Acceleration
 
 Run:
-```
+```python
 import onnxruntime as ort
 print(ort.get_available_providers())
 ```
@@ -140,7 +140,7 @@ Cause:
 If GPU providers fail to initialize, ONNX Runtime automatically falls back to CPU.
 
 You can explicitly control providers:
-```
+```python
 import rembg
 
 session = rembg.new_session(
