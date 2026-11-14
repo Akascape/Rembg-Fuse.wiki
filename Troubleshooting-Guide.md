@@ -111,7 +111,7 @@ ROCm: https://github.com/danielgatis/rembg?tab=readme-ov-file#gpu-support-amdroc
 1. Open `rembg_manager.py`
 2. Click **Manage Rembg Models**
 3. Click **Open Model Folder** at the bottom
-4. Delete unwanted `.onnx` model files
+4. Delete unwanted model folder/file.
 
 ### Uninstall Rembg Package
 Use the uninstall button in `rembg_manager.py`, or run this command:
